@@ -21,7 +21,7 @@ SCENARIO_TITLES = {
     "vote-abort": "ABORT DO XUNG DOT KHOA - P3 tu choi giao dich",
     "coordinator-wait-crash": "CRASH VA RECOVERY - COORD dung truoc quyet dinh",
     "vote-timeout": "TIMEOUT - P3 khong tra phieu",
-    "participant-ready-crash": "PARTICIPANT CRASH - P1 dung sau khi ghi VOTE_COMMIT",
+    "participant-ready-crash": "PARTICIPANT CRASH - P1 dung sau khi ghi VOTE_COMMIT, phuc hoi tu WAL",
     "coordinator-commit-crash": "RECOVERY COMMIT - COORD da ghi GLOBAL_COMMIT",
     "coordinator-partial-crash": "PHAT LAI QUYET DINH - COORD dung sau khi gui toi P1",
     "participant-decision-crash": "REPLAY DU LIEU - P1 dung truoc khi ap dung SET",
@@ -73,7 +73,7 @@ def parser():
         "--scenario",
         choices=("lab", *SCENARIOS, "all"),
         default="lab",
-        help="Default: lab (commit, abort, crash/recovery)",
+        help="Default: lab (commit, abort, participant and coordinator recovery)",
     )
     item.add_argument(
         "--output-dir", help="New empty directory for logs, WALs and demo config"

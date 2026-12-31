@@ -1,0 +1,28 @@
+[P1] LISTEN ('127.0.0.1', 60144) WAL=runs\report\participant-ready-crash\data\P1\wal.jsonl
+[P2] LISTEN ('127.0.0.1', 60145) WAL=runs\report\participant-ready-crash\data\P2\wal.jsonl
+[P3] LISTEN ('127.0.0.1', 60146) WAL=runs\report\participant-ready-crash\data\P3\wal.jsonl
+[COORD] LISTEN ('127.0.0.1', 60143) WAL=runs\report\participant-ready-crash\data\COORD\wal.jsonl
+[COORD] Tx 101 Bat dau -> Log START_2PC (fsync) -> WAIT
+[COORD] Tx 101 PHA 1: Multicast VOTE_REQUEST
+[P2] Tx 101 Log INIT (fsync) -> INIT
+[P3] Tx 101 Log INIT (fsync) -> INIT
+[P1] Tx 101 Log INIT (fsync) -> INIT
+[P3] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[P1] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[P1] Tx 101 FAILPOINT after_prepare -> tien trinh dung (exit 86)
+[P2] Tx 101 Log VOTE_COMMIT (fsync) -> READY; giu khoa, chua ap dung SET
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P3
+[COORD] Tx 101 Nhan VOTE_COMMIT tu P2
+[COORD] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; het han cho phieu
+[COORD] Tx 101 PHA 2: Multicast GLOBAL_ABORT
+[P2] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+[P3] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+[COORD] Tx 101 Nhan ACK tu P3 (1/3)
+[COORD] Tx 101 Nhan ACK tu P2 (2/3)
+[SYSTEM] Khoi dong lai P1, giu nguyen WAL
+[P1] Tx 101 RECOVER READY tu WAL
+[P1] LISTEN ('127.0.0.1', 60144) WAL=runs\report\participant-ready-crash\data\P1\wal.jsonl
+[P1] Tx 101 Log GLOBAL_ABORT (fsync) -> ABORT; huy cap nhat cho, giai phong khoa
+[COORD] Tx 101 Nhan ACK tu P1 (3/3)
+[COORD] Tx 101 Log END_2PC (fsync) -> du 3/3 ACK
+[SYSTEM] Tx 101: ABORT hoan tat | ACK 3/3 | x: P1=0, P2=0, P3=0 | Da giai phong khoa

@@ -58,7 +58,7 @@ class PresentationTests(unittest.TestCase):
         )
         self.assertEqual(len(merge_traces(logs)), 9)
 
-    def test_default_demo_runs_three_scenarios_and_reports_durable_results(self):
+    def test_default_demo_runs_four_scenarios_and_reports_durable_results(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "demo"
             result = self.command(output)
@@ -68,14 +68,14 @@ class PresentationTests(unittest.TestCase):
             self.assertEqual(
                 [r["scenario"] for r in report["results"]], list(LAB_SCENARIOS)
             )
-            self.assertEqual(result.stdout.count("=== DEMO "), 3)
+            self.assertEqual(result.stdout.count("=== DEMO "), 4)
             self.assertEqual(result.stdout.count(str(output.resolve())), 1)
             self.assertNotIn("LISTEN", result.stdout)
             self.assertNotIn("\t", result.stdout)
             for scenario, expected, values in zip(
                 report["results"],
-                ("GLOBAL_COMMIT", "GLOBAL_ABORT", "GLOBAL_ABORT"),
-                ((10, 20, 30), (0, 0, 0), (0, 0, 0)),
+                ("GLOBAL_COMMIT", "GLOBAL_ABORT", "GLOBAL_ABORT", "GLOBAL_ABORT"),
+                ((10, 20, 30), (0, 0, 0), (0, 0, 0), (0, 0, 0)),
             ):
                 self.assertTrue(scenario["passed"])
                 (evidence,) = scenario["transactions"]
@@ -111,7 +111,22 @@ class PresentationTests(unittest.TestCase):
                     ack = trace.index(f"[COORD] Tx 101 Nhan ACK tu {node}")
                     self.assertLess(local, ack)
                     self.assertLess(ack, end)
-            recovery = result.stdout.split("=== DEMO 3/3:", 1)[1]
+            participant, recovery = result.stdout.split("=== DEMO 3/4:", 1)[1].split(
+                "=== DEMO 4/4:", 1
+            )
+            steps = [
+                participant.index(text)
+                for text in (
+                    "[P1] Tx 101 Log VOTE_COMMIT",
+                    "[P1] Tx 101 FAILPOINT after_prepare",
+                    "[COORD] Tx 101 Log GLOBAL_ABORT",
+                    "Khoi dong lai P1",
+                    "[P1] Tx 101 RECOVER READY tu WAL",
+                    "[P1] Tx 101 Log GLOBAL_ABORT",
+                    "[COORD] Tx 101 Nhan ACK tu P1 (3/3)",
+                )
+            ]
+            self.assertEqual(steps, sorted(steps))
             crash = recovery.index("FAILPOINT before_decision")
             restart = recovery.index("Khoi dong lai COORD")
             for node in PARTICIPANTS:

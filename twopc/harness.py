@@ -295,7 +295,12 @@ SCENARIOS = (
     "lost-ack",
     "restart-all",
 )
-LAB_SCENARIOS = ("all-commit", "vote-abort", "coordinator-wait-crash")
+LAB_SCENARIOS = (
+    "all-commit",
+    "vote-abort",
+    "participant-ready-crash",
+    "coordinator-wait-crash",
+)
 
 
 def _observe_blocking(cluster, tx_id):

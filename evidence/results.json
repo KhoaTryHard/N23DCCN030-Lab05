@@ -116,7 +116,8 @@
           },
           "wal_ended": true
         }
-      ]
+      ],
+      "artifacts": "participant-ready-crash"
     },
     {
       "scenario": "coordinator-wait-crash",

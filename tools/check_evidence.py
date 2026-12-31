@@ -1,4 +1,4 @@
-"""Đối chiếu 12 WAL và trace với kết quả TCP, không ghi vào WAL mẫu."""
+"""Đối chiếu 16 WAL và trace với kết quả TCP, không ghi vào WAL mẫu."""
 
 import json
 import sys
